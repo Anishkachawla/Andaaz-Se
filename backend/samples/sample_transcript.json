@@ -1,0 +1,1618 @@
+{
+ "jobName": "sample",
+ "accountId": "000000000000",
+ "status": "COMPLETED",
+ "results": {
+  "transcripts": [
+   {
+    "transcript": "बेटा, पहले गाजर लो, करीब एक किलो, और इन्हें कद्दूकस कर लो। अब कढ़ाई में थोड़ा सा घी डालो, देसी घी। घी गरम हो जाए तो गाजर डाल दो और चलाती रहो। इसे मध्यम आंच पर पकने दो, जब तक गाजर का पानी सूख न जाए। जब गाजर का रंग थोड़ा गहरा हो जाए और घी किनारों से छूटने लगे, तब दूध डालना। दूध अंदाज़ से डालो, करीब इतना, देखो, इतना सा। अब इसे धीमी आंच पर पकाओ जब तक दूध गाढ़ा न हो जाए और गाजर में सोख न जाए। चीनी थोड़ी सी डालो, मीठा अपने स्वाद के हिसाब से। इलायची पाउडर एक चुटकी। और ऊपर से काजू, बादाम, थोड़े से किशमिश डाल दो। खुशबू आने लगे और हलवा कढ़ाई छोड़ने लगे तो समझो तैयार है।"
+   }
+  ],
+  "items": [
+   {
+    "type": "pronunciation",
+    "start_time": "2.000",
+    "end_time": "2.510",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "बेटा"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": ","
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "2.590",
+    "end_time": "3.100",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "पहले"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "3.180",
+    "end_time": "3.690",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "गाजर"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "3.770",
+    "end_time": "4.200",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "लो"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": ","
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "4.280",
+    "end_time": "4.790",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "करीब"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "4.870",
+    "end_time": "5.300",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "एक"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "5.380",
+    "end_time": "5.890",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "किलो"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": ","
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "5.970",
+    "end_time": "6.400",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "और"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "6.480",
+    "end_time": "7.070",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "इन्हें"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "7.150",
+    "end_time": "7.780",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "कद्दूकस"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "7.860",
+    "end_time": "8.290",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "कर"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "8.370",
+    "end_time": "8.800",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "लो"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": "."
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "10.280",
+    "end_time": "10.710",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "अब"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "10.790",
+    "end_time": "11.340",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "कढ़ाई"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "11.420",
+    "end_time": "11.890",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "में"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "11.970",
+    "end_time": "12.520",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "थोड़ा"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "12.600",
+    "end_time": "13.030",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "सा"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "13.110",
+    "end_time": "13.540",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "घी"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "13.620",
+    "end_time": "14.130",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "डालो"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": ","
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "14.210",
+    "end_time": "14.720",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "देसी"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "14.800",
+    "end_time": "15.230",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "घी"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": "."
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "16.710",
+    "end_time": "17.140",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "घी"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "17.220",
+    "end_time": "17.690",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "गरम"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "17.770",
+    "end_time": "18.200",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "हो"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "18.280",
+    "end_time": "18.750",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "जाए"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "18.830",
+    "end_time": "19.260",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "तो"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "19.340",
+    "end_time": "19.850",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "गाजर"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "19.930",
+    "end_time": "20.400",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "डाल"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "20.480",
+    "end_time": "20.910",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "दो"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "20.990",
+    "end_time": "21.420",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "और"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "21.500",
+    "end_time": "22.050",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "चलाती"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "22.130",
+    "end_time": "22.600",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "रहो"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": "."
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "24.080",
+    "end_time": "24.550",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "इसे"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "24.630",
+    "end_time": "25.180",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "मध्यम"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "25.260",
+    "end_time": "25.730",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "आंच"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "25.810",
+    "end_time": "26.240",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "पर"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "26.320",
+    "end_time": "26.830",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "पकने"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "26.910",
+    "end_time": "27.340",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "दो"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": ","
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "27.420",
+    "end_time": "27.850",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "जब"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "27.930",
+    "end_time": "28.360",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "तक"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "28.440",
+    "end_time": "28.950",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "गाजर"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "29.030",
+    "end_time": "29.460",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "का"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "29.540",
+    "end_time": "30.050",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "पानी"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "30.130",
+    "end_time": "30.600",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "सूख"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "30.680",
+    "end_time": "31.070",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "न"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "31.150",
+    "end_time": "31.620",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "जाए"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": "."
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "33.100",
+    "end_time": "33.530",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "जब"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "33.610",
+    "end_time": "34.120",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "गाजर"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "34.200",
+    "end_time": "34.630",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "का"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "34.710",
+    "end_time": "35.180",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "रंग"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "35.260",
+    "end_time": "35.810",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "थोड़ा"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "35.890",
+    "end_time": "36.400",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "गहरा"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "36.480",
+    "end_time": "36.910",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "हो"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "36.990",
+    "end_time": "37.460",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "जाए"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "37.540",
+    "end_time": "37.970",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "और"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "38.050",
+    "end_time": "38.480",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "घी"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "38.560",
+    "end_time": "39.190",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "किनारों"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "39.270",
+    "end_time": "39.700",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "से"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "39.780",
+    "end_time": "40.330",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "छूटने"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "40.410",
+    "end_time": "40.880",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "लगे"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": ","
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "40.960",
+    "end_time": "41.390",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "तब"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "41.470",
+    "end_time": "41.940",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "दूध"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "42.020",
+    "end_time": "42.570",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "डालना"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": "."
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "44.050",
+    "end_time": "44.520",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "दूध"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "44.600",
+    "end_time": "45.190",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "अंदाज़"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "45.270",
+    "end_time": "45.700",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "से"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "45.780",
+    "end_time": "46.290",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "डालो"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": ","
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "46.370",
+    "end_time": "46.880",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "करीब"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "46.960",
+    "end_time": "47.470",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "इतना"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": ","
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "47.550",
+    "end_time": "48.060",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "देखो"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": ","
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "48.140",
+    "end_time": "48.650",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "इतना"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "48.730",
+    "end_time": "49.160",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "सा"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": "."
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "50.640",
+    "end_time": "51.070",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "अब"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "51.150",
+    "end_time": "51.620",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "इसे"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "51.700",
+    "end_time": "52.210",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "धीमी"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "52.290",
+    "end_time": "52.760",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "आंच"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "52.840",
+    "end_time": "53.270",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "पर"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "53.350",
+    "end_time": "53.860",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "पकाओ"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "53.940",
+    "end_time": "54.370",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "जब"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "54.450",
+    "end_time": "54.880",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "तक"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "54.960",
+    "end_time": "55.430",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "दूध"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "55.510",
+    "end_time": "56.060",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "गाढ़ा"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "56.140",
+    "end_time": "56.530",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "न"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "56.610",
+    "end_time": "57.040",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "हो"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "57.120",
+    "end_time": "57.590",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "जाए"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "57.670",
+    "end_time": "58.100",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "और"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "58.180",
+    "end_time": "58.690",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "गाजर"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "58.770",
+    "end_time": "59.240",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "में"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "59.320",
+    "end_time": "59.790",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "सोख"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "59.870",
+    "end_time": "60.260",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "न"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "60.340",
+    "end_time": "60.810",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "जाए"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": "."
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "62.290",
+    "end_time": "62.800",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "चीनी"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "62.880",
+    "end_time": "63.430",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "थोड़ी"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "63.510",
+    "end_time": "63.940",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "सी"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "64.020",
+    "end_time": "64.530",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "डालो"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": ","
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "64.610",
+    "end_time": "65.120",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "मीठा"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "65.200",
+    "end_time": "65.710",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "अपने"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "65.790",
+    "end_time": "66.340",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "स्वाद"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "66.420",
+    "end_time": "66.850",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "के"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "66.930",
+    "end_time": "67.480",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "हिसाब"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "67.560",
+    "end_time": "67.990",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "से"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": "."
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "69.470",
+    "end_time": "70.060",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "इलायची"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "70.140",
+    "end_time": "70.690",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "पाउडर"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "70.770",
+    "end_time": "71.200",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "एक"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "71.280",
+    "end_time": "71.830",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "चुटकी"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": "."
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "73.310",
+    "end_time": "73.740",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "और"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "73.820",
+    "end_time": "74.290",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "ऊपर"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "74.370",
+    "end_time": "74.800",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "से"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "74.880",
+    "end_time": "75.390",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "काजू"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": ","
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "75.470",
+    "end_time": "76.020",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "बादाम"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": ","
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "76.100",
+    "end_time": "76.650",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "थोड़े"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "76.730",
+    "end_time": "77.160",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "से"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "77.240",
+    "end_time": "77.830",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "किशमिश"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "77.910",
+    "end_time": "78.380",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "डाल"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "78.460",
+    "end_time": "78.890",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "दो"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": "."
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "80.370",
+    "end_time": "80.920",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "खुशबू"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "81.000",
+    "end_time": "81.470",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "आने"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "81.550",
+    "end_time": "82.020",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "लगे"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "82.100",
+    "end_time": "82.530",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "और"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "82.610",
+    "end_time": "83.120",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "हलवा"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "83.200",
+    "end_time": "83.750",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "कढ़ाई"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "83.830",
+    "end_time": "84.420",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "छोड़ने"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "84.500",
+    "end_time": "84.970",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "लगे"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "85.050",
+    "end_time": "85.480",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "तो"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "85.560",
+    "end_time": "86.070",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "समझो"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "86.150",
+    "end_time": "86.700",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "तैयार"
+     }
+    ]
+   },
+   {
+    "type": "pronunciation",
+    "start_time": "86.780",
+    "end_time": "87.210",
+    "alternatives": [
+     {
+      "confidence": "0.93",
+      "content": "है"
+     }
+    ]
+   },
+   {
+    "type": "punctuation",
+    "alternatives": [
+     {
+      "confidence": "0.0",
+      "content": "."
+     }
+    ]
+   }
+  ]
+ }
+}
