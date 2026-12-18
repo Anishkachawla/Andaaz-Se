@@ -123,9 +123,13 @@ def test_local_end_to_end(local_env):
     assert len(done["transcript"]) == 11
     assert storage.local_path(storage.recipe_key(job_id)).exists()
 
-    r = c.post(f"/api/jobs/{job_id}/resolve", json={"a1": "1 cup"})
-    assert r.json()["recipe"]["ambiguities"][0]["resolved_answer"] == "1 cup"
-    assert c.get(f"/api/jobs/{job_id}").json()["recipe"]["ambiguities"][0]["resolved_answer"] == "1 cup"
+    assert done["has_audio"] is True
+    assert c.get(f"/api/jobs/{job_id}/audio").content == b"fake-audio-bytes"
+
+    assert c.post(f"/api/jobs/{job_id}/resolve", json={"zzz": "x"}).status_code == 400   # unknown flag id
+    assert c.post(f"/api/jobs/{job_id}/resolve", json={"a1": "1 cup"}).json()["status"] == "resolving"
+    final = poll(c, job_id, "done")
+    assert final["recipe"]["ambiguities"][0]["resolved_answer"] == "1 cup"
 
 
 def test_unknown_job_is_404(local_env):
@@ -142,3 +146,29 @@ def test_whisper_words_roundtrip_through_parser():
     segs = transcribe.parse_segments(transcribe.words_to_transcribe_json(words))
     assert [s.text for s in segs] == ["नमस्ते.", "गाजर लो।"]
     assert segs[1].start == 3.0
+
+
+def test_sample_job_skips_audio(local_env):
+    c = TestClient(main.app)
+    job_id = c.post("/api/jobs/sample").json()["job_id"]
+    done = poll(c, job_id, "done")
+    assert done["has_audio"] is False
+    assert c.get(f"/api/jobs/{job_id}/audio").status_code == 404
+
+
+def test_agent_failure_then_retry(local_env, monkeypatch):
+    c = TestClient(main.app)
+    good = agent.extract_recipe
+
+    def boom(segs):
+        raise RuntimeError("model returned junk")
+
+    monkeypatch.setattr(agent, "extract_recipe", boom)
+    job_id = c.post("/api/jobs/sample").json()["job_id"]
+    c.get(f"/api/jobs/{job_id}")                       # kicks off the (failing) agent
+    failed = c.get(f"/api/jobs/{job_id}").json()
+    assert failed["status"] == "failed" and "junk" in failed["error"]
+
+    monkeypatch.setattr(agent, "extract_recipe", good)
+    assert c.post(f"/api/jobs/{job_id}/retry").json()["status"] == "structuring"
+    assert poll(c, job_id, "done")["recipe"]["title"] == "Gajar ka halwa"

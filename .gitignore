@@ -5,6 +5,8 @@ __pycache__/
 .pytest_cache/
 backend/out/
 backend/data/
+backend/data_fake/
 node_modules/
 dist/
 .DS_Store
+data_fake/

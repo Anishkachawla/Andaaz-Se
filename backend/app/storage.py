@@ -36,6 +36,14 @@ def local_path(key: str) -> Path:
     return p
 
 
+def find_audio(job_id: str) -> Optional[Path]:
+    """Path of the saved recording (local backend only; None on AWS or if absent)."""
+    if not config.IS_LOCAL:
+        return None
+    folder = local_path(f"jobs/{job_id}/x").parent
+    return next(iter(sorted(folder.glob("audio.*"))), None) if folder.exists() else None
+
+
 # ---------- aws ----------
 @lru_cache
 def s3():

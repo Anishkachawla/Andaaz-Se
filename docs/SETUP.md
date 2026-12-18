@@ -70,11 +70,41 @@ python scripts/03_recipe_from_transcript.py out/transcript.json
 ```
 Record `my_clip.mp3` on your phone: 30-90 seconds of someone narrating a recipe in Hindi/Hinglish, using phrases like "thoda sa", "andaaz se", "itna sa", and cues like "jab rang gehra ho jaye". Keep it short at first, since CPU time scales with length.
 
-## 5. Start the API
+## 5. Run the whole app
+You need Node 18+ (`node --version`) for the frontend.
+
+**Everyday development (two terminals)**
 ```bash
+# terminal 1, in backend/ with the venv active
 uvicorn app.main:app --reload --port 8000
+
+# terminal 2
+cd frontend
+npm install        # first time only
+npm run dev        # open http://localhost:5173
 ```
-Open <http://localhost:8000/docs> for a free interactive page to try every endpoint.
+The dev server forwards `/api` calls to the backend on port 8000.
+
+**One server, for the demo video**
+```bash
+cd frontend && npm run build      # creates frontend/dist
+cd ../backend && uvicorn app.main:app --port 8000   # open http://localhost:8000
+```
+The backend serves the built frontend itself.
+
+**Work on the UI without waiting for the slow models**
+```bash
+cd backend && python scripts/fake_server.py
+```
+This runs the real API with canned Whisper and LLM results (a few seconds of fake progress), so you can test upload, progress, recipe and answering the flags instantly. Never use it for the real demo.
+
+Microphone recording only works on `localhost` or https, which is fine for this setup. The API docs are at <http://localhost:8000/docs>.
+
+**Page map**
+- `#/` landing page
+- `#/studio` record or upload
+- `#/studio/<id>` a job. Refreshing the page resumes it.
+- `#/sample` a ready-made sample recipe that works even without the backend
 
 ---
 
@@ -86,6 +116,8 @@ Open <http://localhost:8000/docs> for a free interactive page to try every endpo
 | "Model failed to return a valid recipe" | small models sometimes break the JSON. The code retries 3 times. Try `qwen3:8b`, or a shorter clip |
 | Transcription very slow | set `WHISPER_MODEL=base` for dev (faster, less accurate). Use `small` for the final demo |
 | Hindi words come out wrong | try `WHISPER_MODEL=medium` for the demo clip (slower), and record close to the mic |
+| Mic button says access is blocked | click the lock icon in the address bar and allow the microphone, or upload a file |
+| Page says it can't reach the server | the backend isn't running on port 8000 |
 | Out of memory | close browsers/IDEs, or use `OLLAMA_MODEL=llama3.2:3b` (lower quality) |
 
 ## Optional appendix: AWS version

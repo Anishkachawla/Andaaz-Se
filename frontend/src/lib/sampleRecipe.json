@@ -1,0 +1,30 @@
+{
+  "title": "Dadi's gajar ka halwa",
+  "summary": "Slow-cooked grated carrot pudding, finished with milk, sugar, cardamom and dry fruit.",
+  "servings": null,
+  "ingredients": [
+    {"name": "carrots (gajar), grated", "quantity": "1 kg", "quantity_is_vague": false, "heard_phrase": "एक किलो", "timestamp": 2.0},
+    {"name": "desi ghee", "quantity": null, "quantity_is_vague": true, "heard_phrase": "थोड़ा सा", "timestamp": 10.3},
+    {"name": "milk (doodh)", "quantity": null, "quantity_is_vague": true, "heard_phrase": "इतना सा", "timestamp": 44.0},
+    {"name": "sugar (cheeni)", "quantity": null, "quantity_is_vague": true, "heard_phrase": "थोड़ी सी", "timestamp": 62.3},
+    {"name": "cardamom powder (elaichi)", "quantity": "1 pinch", "quantity_is_vague": false, "heard_phrase": "एक चुटकी", "timestamp": 69.5},
+    {"name": "cashews, almonds and raisins", "quantity": null, "quantity_is_vague": true, "heard_phrase": "थोड़े से", "timestamp": 73.3}
+  ],
+  "steps": [
+    {"order": 1, "instruction": "Grate the carrots on the kaddukas (coarse grater).", "sensory_cue": null, "heat": null, "timestamp": 2.0, "source_quote": "गाजर लो ... कद्दूकस कर लो"},
+    {"order": 2, "instruction": "Heat the ghee in a kadhai (wide, heavy pan).", "sensory_cue": "Wait until the ghee is hot before the carrots go in.", "heat": null, "timestamp": 10.3, "source_quote": "कढ़ाई में थोड़ा सा घी डालो"},
+    {"order": 3, "instruction": "Add the grated carrots and keep stirring.", "sensory_cue": null, "heat": null, "timestamp": 16.7, "source_quote": "गाजर डाल दो और चलाती रहो"},
+    {"order": 4, "instruction": "Cook on medium heat until the water from the carrots dries up.", "sensory_cue": "The carrots stop releasing water and the pan looks dry.", "heat": "medium", "timestamp": 24.1, "source_quote": "जब तक गाजर का पानी सूख न जाए"},
+    {"order": 5, "instruction": "Pour in the milk once the carrots are ready for it.", "sensory_cue": "The carrots turn a deeper colour and the ghee starts leaving the sides of the pan.", "heat": null, "timestamp": 33.1, "source_quote": "रंग थोड़ा गहरा हो जाए और घी किनारों से छूटने लगे, तब दूध डालना"},
+    {"order": 6, "instruction": "Cook on low heat until the milk thickens and is absorbed.", "sensory_cue": "The milk is thick and fully soaked into the carrots.", "heat": "low", "timestamp": 50.6, "source_quote": "जब तक दूध गाढ़ा न हो जाए"},
+    {"order": 7, "instruction": "Stir in the sugar, adjusting to your taste, then the cardamom powder.", "sensory_cue": null, "heat": null, "timestamp": 62.3, "source_quote": "चीनी थोड़ी सी डालो"},
+    {"order": 8, "instruction": "Top with cashews, almonds and raisins. It is ready when the halwa leaves the pan.", "sensory_cue": "A sweet aroma rises and the halwa starts leaving the sides of the kadhai.", "heat": null, "timestamp": 80.4, "source_quote": "खुशबू आने लगे और हलवा कढ़ाई छोड़ने लगे तो समझो तैयार है"}
+  ],
+  "ambiguities": [
+    {"id": "a1", "timestamp": 10.3, "heard_phrase": "थोड़ा सा", "about": "how much ghee", "likely_gesture": false, "question": "How much ghee did she put in the kadhai?", "suggested_options": ["2 tbsp", "4 tbsp", "1/2 cup"], "resolved_answer": null},
+    {"id": "a2", "timestamp": 44.0, "heard_phrase": "इतना सा", "about": "how much milk", "likely_gesture": true, "question": "She showed the amount of milk with her hand or a katori. How much was it?", "suggested_options": ["1/2 cup", "1 cup", "1.5 cups"], "resolved_answer": null},
+    {"id": "a3", "timestamp": 62.3, "heard_phrase": "थोड़ी सी", "about": "how much sugar", "likely_gesture": false, "question": "How much sugar did she add?", "suggested_options": ["1/2 cup", "3/4 cup", "1 cup"], "resolved_answer": null},
+    {"id": "a4", "timestamp": 73.3, "heard_phrase": "थोड़े से", "about": "how much dry fruit", "likely_gesture": false, "question": "How much of the cashews, almonds and raisins?", "suggested_options": ["a small handful", "1/4 cup", "1/2 cup"], "resolved_answer": null}
+  ],
+  "cook_notes": ["Sweetness is to taste. Add sugar slowly and taste as you go."]
+}

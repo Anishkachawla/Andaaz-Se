@@ -29,4 +29,6 @@ backend/app/       config, models (schema), storage, transcribe (Whisper|Transcr
 backend/scripts/   01_check_setup, 02_transcribe_cli, 03_recipe_from_transcript
 backend/samples/   sample Hindi transcript for testing without audio
 backend/tests/     offline tests (incl. full API flow with the models faked)
+frontend/          React + Vite + Tailwind: animated landing page, recorder, progress, recipe and questions
+docs/              SETUP.md (run it), SUBMISSION.md (demo video script, writeup, checklist)
 ```
