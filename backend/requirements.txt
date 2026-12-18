@@ -1,5 +1,5 @@
-strands-agents>=1.0
-boto3>=1.35
+strands-agents[ollama]>=1.0
+faster-whisper>=1.0
 fastapi>=0.110
 uvicorn[standard]>=0.29
 python-multipart>=0.0.9
@@ -7,3 +7,5 @@ python-dotenv>=1.0
 pydantic>=2.6
 pytest>=8.0
 httpx>=0.27
+# only used when BACKEND=aws (strands already pulls it in, listed for clarity)
+boto3>=1.35

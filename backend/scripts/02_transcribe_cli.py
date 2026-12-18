@@ -1,6 +1,7 @@
-"""Step 2: audio file -> S3 -> Transcribe -> timestamped transcript.
+"""Step 2: audio file -> speech-to-text (Whisper locally, or Transcribe on AWS) -> timestamped transcript.
 Run from backend/:  python scripts/02_transcribe_cli.py path/to/clip.mp3
-Saves out/transcript.json (raw Transcribe output) so step 3 can reuse it without re-transcribing.
+Saves out/transcript.json so step 3 can reuse it without re-transcribing.
+Local mode: the first run downloads the Whisper model (~460 MB for "small"), so it needs internet once.
 """
 import json
 import sys
@@ -20,11 +21,11 @@ def main():
     ext = path.suffix.lstrip(".").lower()
     job_id = uuid4().hex[:12]
 
-    print(f"Uploading {path.name} to S3 ...")
+    print(f"Saving {path.name} ...")
     key = storage.audio_key(job_id, ext)
     storage.put_bytes(key, path.read_bytes())
 
-    print("Starting Transcribe job ...")
+    print("Transcribing (on CPU this can take a few minutes for longer clips) ...")
     transcribe.start_job(job_id, key, ext)
 
     while True:
@@ -34,7 +35,7 @@ def main():
             break
         if status == "FAILED":
             sys.exit(f"Transcription failed: {reason}")
-        time.sleep(5)
+        time.sleep(3)
 
     raw = storage.get_json(storage.transcript_key(job_id))
     out = Path("out")

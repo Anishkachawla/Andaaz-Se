@@ -60,3 +60,85 @@ def test_api_rejects_bad_requests():
     assert r.status_code == 400
     r = c.post("/api/jobs", files={"file": ("x.mp3", b"")})
     assert r.status_code == 400
+
+
+# ---------- local-backend end-to-end, with the heavy parts (Whisper, LLM) faked ----------
+import time  # noqa: E402
+
+import pytest  # noqa: E402
+
+from app import agent, config, storage  # noqa: E402
+
+
+@pytest.fixture
+def local_env(tmp_path, monkeypatch):
+    monkeypatch.setattr(config, "BACKEND", "local")
+    monkeypatch.setattr(config, "IS_LOCAL", True)
+    monkeypatch.setattr(config, "DATA_DIR", tmp_path / "data")
+    transcribe._local_status.clear()
+    main._errors.clear()
+    main._structuring.clear()
+
+    raw = json.loads(SAMPLE.read_text(encoding="utf-8"))
+    fake_words = [(i["alternatives"][0]["content"], float(i["start_time"]), float(i["end_time"]))
+                  for i in raw["results"]["items"] if i["type"] == "pronunciation"]
+    monkeypatch.setattr(transcribe, "_run_whisper", lambda path: fake_words)
+
+    fake_recipe = Recipe(
+        title="Gajar ka halwa", summary="x",
+        ingredients=[Ingredient(name="milk", quantity_is_vague=True, heard_phrase="इतना सा", timestamp=44.0)],
+        steps=[Step(order=1, instruction="Add milk")],
+        ambiguities=[AmbiguityFlag(id="a1", heard_phrase="इतना सा", about="milk", question="How much?")],
+    )
+    monkeypatch.setattr(agent, "extract_recipe", lambda segs: fake_recipe)
+
+    def fake_resolve(recipe, answers):
+        out = recipe.model_copy(deep=True)
+        out.ambiguities[0].resolved_answer = answers["a1"]
+        return out
+
+    monkeypatch.setattr(agent, "resolve_ambiguities", fake_resolve)
+
+
+def poll(c, job_id, want, timeout=10):
+    end = time.time() + timeout
+    while time.time() < end:
+        body = c.get(f"/api/jobs/{job_id}").json()
+        if body["status"] == want:
+            return body
+        assert body["status"] != "failed", body
+        time.sleep(0.05)
+    raise AssertionError(f"never reached {want}")
+
+
+def test_local_end_to_end(local_env):
+    c = TestClient(main.app)
+    r = c.post("/api/jobs", files={"file": ("halwa.mp3", b"fake-audio-bytes")})
+    assert r.status_code == 200
+    job_id = r.json()["job_id"]
+    assert storage.local_path(storage.audio_key(job_id, "mp3")).exists()
+
+    done = poll(c, job_id, "done")
+    assert done["recipe"]["ambiguities"][0]["id"] == "a1"
+    assert len(done["transcript"]) == 11
+    assert storage.local_path(storage.recipe_key(job_id)).exists()
+
+    r = c.post(f"/api/jobs/{job_id}/resolve", json={"a1": "1 cup"})
+    assert r.json()["recipe"]["ambiguities"][0]["resolved_answer"] == "1 cup"
+    assert c.get(f"/api/jobs/{job_id}").json()["recipe"]["ambiguities"][0]["resolved_answer"] == "1 cup"
+
+
+def test_unknown_job_is_404(local_env):
+    assert TestClient(main.app).get("/api/jobs/aaaaaaaaaaaa").status_code == 404
+
+
+def test_local_storage_blocks_path_escape(local_env):
+    with pytest.raises(ValueError):
+        storage.local_path("../../etc/passwd")
+
+
+def test_whisper_words_roundtrip_through_parser():
+    words = [("नमस्ते.", 0.0, 0.5), ("गाजर", 3.0, 3.4), ("लो।", 3.5, 3.8)]
+    segs = transcribe.parse_segments(transcribe.words_to_transcribe_json(words))
+    assert [s.text for s in segs] == ["नमस्ते.", "गाजर लो।"]
+    assert segs[1].start == 3.0

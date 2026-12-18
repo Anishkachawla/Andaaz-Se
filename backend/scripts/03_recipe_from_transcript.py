@@ -2,7 +2,8 @@
 Run from backend/:
     python scripts/03_recipe_from_transcript.py                      # uses samples/sample_transcript.json
     python scripts/03_recipe_from_transcript.py out/transcript.json  # uses your own Transcribe output
-Only needs Bedrock (no S3/Transcribe), so you can test the agent on its own.
+Only needs the LLM (Ollama locally / Bedrock on AWS), so you can test the agent on its own.
+On CPU a local 8B model takes a few minutes: that's normal.
 """
 import json
 import sys

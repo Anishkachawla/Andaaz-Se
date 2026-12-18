@@ -1,36 +1,32 @@
-# Andaaz Se: setup, step by step
+# Andaaz Se: setup, step by step (local, no AWS account)
 
-Goal of this page: get from zero to "audio file in, recipe JSON out" on your own machine.
-Each step says **what** you're doing and **why**.
+Goal: get from zero to "audio file in, recipe out" on your laptop. Each step says **what** and **why**.
 
 ```
- recording (mp3/mp4)
-        |  upload
+ recording (mp3/mp4/m4a)
+        |
         v
-   [ S3 bucket ]  --->  [ Amazon Transcribe ]  --->  transcript.json (words + timestamps, in S3)
-                                                              |
-                                                              v
-                                          [ Strands Agent + Amazon Bedrock model ]
-                                                              |
-                                              Recipe JSON (steps, cues, AMBIGUITY FLAGS)
-                                                              |
-                                                              v
-                                              FastAPI  <---->  React UI (next phase)
+ [ faster-whisper ]  speech-to-text on your CPU, Hindi, word timestamps
+        |
+        v
+ [ Strands Agent  +  Ollama model ]  -> Recipe JSON (steps, sensory cues, AMBIGUITY FLAGS)
+        |
+        v
+ FastAPI  <---->  React UI (next phase)         files are saved in backend/data/
 ```
 
-- **S3** = file storage in the cloud. Holds audio, transcripts, recipes.
-- **Transcribe** = speech-to-text service. Hindi is `hi-IN`.
-- **Bedrock** = AWS's hosted AI models (you call them over an API, nothing to install).
-- **Strands Agents** = AWS's open-source Python SDK that wraps a model into an "agent".
-- **IAM** = AWS's permissions system. Your code runs *as* an IAM user.
+- **Strands Agents**: AWS's open-source SDK for building AI agents (this is the "built on AWS" part, and it needs no AWS account). An agent is a model plus a system prompt.
+- **Ollama**: a free app that runs open-source LLMs on your machine. Strands talks to it.
+- **faster-whisper**: OpenAI's Whisper speech model, optimised for CPUs.
+- **Pydantic `Recipe` schema** (`app/models.py`): the model is forced to answer in this exact shape.
 
 ---
 
 ## 0. Install the basics
-- Python 3.10+ (`python --version`), Git, VS Code, and the [AWS CLI v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) (`aws --version`).
+Python 3.10+ (`python --version`), Git, VS Code.
 
 ## 1. Fresh GitHub repo (do this first)
-The hackathon checks your commit history against the event dates, so the repo must start **now**.
+The hackathon checks commit history against the event dates, so the repo must start now.
 ```bash
 cd andaaz-se
 git init
@@ -41,32 +37,20 @@ git remote add origin https://github.com/<you>/andaaz-se.git
 git branch -M main
 git push -u origin main
 ```
-Commit often from here on (small commits with real messages look good to judges).
+Commit often with real messages.
 
-## 2. AWS account
-1. Sign up at <https://aws.amazon.com/free/> (new accounts get up to $200 credits; pick the **Free plan** if it's offered). A card is needed to verify the account.
-2. Sign in to the console and set the region (top-right) to **N. Virginia (us-east-1)**. Stay in this one region for everything.
+## 2. Install Ollama and pull a model
+1. Download from <https://ollama.com> and install. It runs in the background.
+2. Pull a model (about 5 GB, one time):
+   ```bash
+   ollama pull llama3.1:8b
+   ```
+   It supports Hindi and tool calling. If Hindi output is weak, try `ollama pull qwen3:8b` and set `OLLAMA_MODEL=qwen3:8b` in `.env`.
+3. Check: `ollama list` shows the model.
 
-## 3. IAM user + credentials (so your code can talk to AWS)
-Never use the root account for coding.
-1. Console -> **IAM** -> Users -> **Create user** (name: `andaaz-dev`).
-2. Attach policies directly: `AmazonS3FullAccess`, `AmazonTranscribeFullAccess`, `AmazonBedrockFullAccess`.
-3. Open the user -> **Security credentials** -> **Create access key** -> use case "Command Line Interface".
-4. In a terminal: `aws configure` -> paste the Access Key ID and Secret, region `us-east-1`, output `json`.
-5. Never paste these keys into code or commit them. (`.env` and `~/.aws` are not in the repo.) Delete the key after the hackathon.
+16 GB RAM is enough for an 8B model, but close other heavy apps. With no GPU it runs on the CPU, so expect a few minutes per recipe. That's normal.
 
-Check: `aws sts get-caller-identity` prints your user.
-
-## 4. S3 bucket
-Console -> **S3** -> Create bucket -> name must be globally unique (e.g. `andaaz-se-<yourname>-2026`), region us-east-1, keep **Block all public access ON**.
-Or: `aws s3 mb s3://YOUR-BUCKET-NAME --region us-east-1`
-
-## 5. Bedrock model access
-1. Console (us-east-1) -> **Amazon Bedrock** -> Model catalog.
-2. Open a Claude Sonnet model (the Strands default is `global.anthropic.claude-sonnet-4-6`) and try it in the Playground. Anthropic models may ask you to submit a short use-case form the first time.
-3. If a model is unavailable to you, pick any other text model you *can* use (e.g. an Amazon Nova model), copy its **model ID / inference profile ID**, and put it in `.env` as `BEDROCK_MODEL_ID`.
-
-## 6. Python environment
+## 3. Python environment
 ```bash
 cd backend
 python -m venv .venv
@@ -74,32 +58,35 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 cp .env.example .env               # Windows: copy .env.example .env
 ```
-Open `.env` and set `S3_BUCKET=` to your bucket name.
+`.env` already defaults to `BACKEND=local`. Nothing to edit unless you change models.
 
-## 7. Run the smoke tests (in order)
+## 4. Smoke tests, in order
 ```bash
-pytest -q                                   # offline tests, no AWS. Should say 5 passed.
-python scripts/01_check_aws.py              # credentials, bucket, Transcribe, Bedrock. Every line must say OK.
-python scripts/03_recipe_from_transcript.py # agent on the built-in sample transcript (needs only Bedrock)
-python scripts/02_transcribe_cli.py my_clip.mp3   # your own audio -> transcript (S3 + Transcribe)
-python scripts/03_recipe_from_transcript.py out/transcript.json   # ...then recipe from it
+pytest -q                                      # offline tests, no models. Should say 9 passed.
+python scripts/01_check_setup.py               # Whisper installed, Ollama running, model replies
+python scripts/03_recipe_from_transcript.py    # agent on the built-in sample transcript (no audio needed)
+python scripts/02_transcribe_cli.py my_clip.mp3            # your own audio -> transcript (downloads Whisper model once, needs internet)
+python scripts/03_recipe_from_transcript.py out/transcript.json
 ```
-Record `my_clip.mp3` on your phone: 30-90 seconds of someone narrating a recipe in Hindi/Hinglish, using phrases like "thoda sa", "andaaz se", "itna sa". Add timing words and cues ("jab rang gehra ho jaye").
+Record `my_clip.mp3` on your phone: 30-90 seconds of someone narrating a recipe in Hindi/Hinglish, using phrases like "thoda sa", "andaaz se", "itna sa", and cues like "jab rang gehra ho jaye". Keep it short at first, since CPU time scales with length.
 
-## 8. Start the API
+## 5. Start the API
 ```bash
 uvicorn app.main:app --reload --port 8000
 ```
-Open <http://localhost:8000/docs>, which gives a free interactive page to try every endpoint.
+Open <http://localhost:8000/docs> for a free interactive page to try every endpoint.
 
 ---
 
 ## Troubleshooting
 | Symptom | Likely cause |
 |---|---|
-| `NoCredentialsError` | step 3 `aws configure` not done in this terminal/user |
-| `AccessDeniedException` from Bedrock | model access not enabled (step 5) or wrong region |
-| `ValidationException ... model identifier is invalid` | set `BEDROCK_MODEL_ID` to an ID from your console |
-| `The specified bucket does not exist` | typo in `S3_BUCKET`, or bucket is in another region |
-| Transcribe job `FAILED` | unsupported file format, or the file is silent/corrupt |
-| Hindi comes out in English letters or odd words | try `TRANSCRIBE_LANGUAGE=en-IN`, or record closer to the mic |
+| `Connection refused` on port 11434 | Ollama isn't running. Open the Ollama app or run `ollama serve` |
+| `model 'llama3.1:8b' not found` | run `ollama pull llama3.1:8b` |
+| "Model failed to return a valid recipe" | small models sometimes break the JSON. The code retries 3 times. Try `qwen3:8b`, or a shorter clip |
+| Transcription very slow | set `WHISPER_MODEL=base` for dev (faster, less accurate). Use `small` for the final demo |
+| Hindi words come out wrong | try `WHISPER_MODEL=medium` for the demo clip (slower), and record close to the mic |
+| Out of memory | close browsers/IDEs, or use `OLLAMA_MODEL=llama3.2:3b` (lower quality) |
+
+## Optional appendix: AWS version
+Set `BACKEND=aws` in `.env` plus `S3_BUCKET`, `AWS_REGION` (and `aws configure`) to use S3 + Amazon Transcribe + Bedrock instead. Not needed for the hackathon, and it can cost money if misused, so skip it unless you want it.

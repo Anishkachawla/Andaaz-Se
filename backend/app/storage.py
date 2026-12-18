@@ -1,22 +1,19 @@
-"""Thin wrapper around S3. We use S3 as our whole 'database':
+"""Where files live. Same functions, two places:
 
+  local  -> folder on disk (DATA_DIR, default backend/data/)
+  aws    -> S3 bucket
+
+Layout (same keys either way):
   jobs/<job_id>/audio.<ext>        the uploaded recording
-  jobs/<job_id>/transcript.json    Transcribe's output
+  jobs/<job_id>/transcript.json    transcript (Transcribe-style JSON with word timestamps)
   jobs/<job_id>/recipe.json        the structured recipe from the Strands agent
 """
 import json
 from functools import lru_cache
+from pathlib import Path
 from typing import Optional
 
-import boto3
-from botocore.exceptions import ClientError
-
 from . import config
-
-
-@lru_cache
-def s3():
-    return boto3.client("s3", region_name=config.AWS_REGION)
 
 
 def audio_key(job_id: str, ext: str) -> str:
@@ -31,8 +28,30 @@ def recipe_key(job_id: str) -> str:
     return f"jobs/{job_id}/recipe.json"
 
 
+# ---------- local ----------
+def local_path(key: str) -> Path:
+    p = (config.DATA_DIR / key).resolve()
+    if config.DATA_DIR.resolve() not in p.parents:  # never escape the data folder
+        raise ValueError("bad key")
+    return p
+
+
+# ---------- aws ----------
+@lru_cache
+def s3():
+    import boto3  # imported lazily so local mode never touches AWS code
+
+    return boto3.client("s3", region_name=config.AWS_REGION)
+
+
+# ---------- public API ----------
 def put_bytes(key: str, data: bytes, content_type: str = "application/octet-stream") -> None:
-    s3().put_object(Bucket=config.require_bucket(), Key=key, Body=data, ContentType=content_type)
+    if config.IS_LOCAL:
+        p = local_path(key)
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_bytes(data)
+    else:
+        s3().put_object(Bucket=config.require_bucket(), Key=key, Body=data, ContentType=content_type)
 
 
 def put_json(key: str, obj: dict) -> None:
@@ -40,7 +59,12 @@ def put_json(key: str, obj: dict) -> None:
 
 
 def get_json(key: str) -> Optional[dict]:
-    """Return parsed JSON, or None if the object doesn't exist yet."""
+    """Return parsed JSON, or None if it doesn't exist yet."""
+    if config.IS_LOCAL:
+        p = local_path(key)
+        return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
+    from botocore.exceptions import ClientError
+
     try:
         resp = s3().get_object(Bucket=config.require_bucket(), Key=key)
     except ClientError as e:

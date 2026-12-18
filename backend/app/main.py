@@ -1,14 +1,13 @@
 """FastAPI backend.  Run:  uvicorn app.main:app --reload --port 8000
 
 Flow:
-  POST /api/jobs            upload audio -> S3 -> start Transcribe        -> {job_id}
+  POST /api/jobs            save audio -> start speech-to-text          -> {job_id}
   GET  /api/jobs/{id}       poll. transcribing -> structuring -> done(+recipe)
   POST /api/jobs/{id}/resolve   send answers to ambiguity questions -> updated recipe
 """
 import re
 import threading
 
-from botocore.exceptions import ClientError
 from fastapi import BackgroundTasks, Body, FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from uuid import uuid4
@@ -37,7 +36,7 @@ def _check_id(job_id: str) -> None:
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "bucket_configured": bool(config.S3_BUCKET), "region": config.AWS_REGION}
+    return {"ok": True, "backend": config.BACKEND}
 
 
 @app.post("/api/jobs")
@@ -53,8 +52,8 @@ def create_job(file: UploadFile = File(...)):
 
     job_id = uuid4().hex[:12]
     key = storage.audio_key(job_id, ext)
-    storage.put_bytes(key, data, file.content_type or "application/octet-stream")  # -> S3
-    transcribe.start_job(job_id, key, ext)                                         # -> Transcribe
+    storage.put_bytes(key, data, file.content_type or "application/octet-stream")  # save the audio
+    transcribe.start_job(job_id, key, ext)                                         # start speech-to-text
     return {"job_id": job_id}
 
 
@@ -93,7 +92,7 @@ def get_job(job_id: str, background: BackgroundTasks):
 
     try:
         status, reason = transcribe.get_status(job_id)
-    except ClientError:
+    except transcribe.UnknownJob:
         raise HTTPException(404, "Unknown job")
     if status == "FAILED":
         return {"status": "failed", "error": reason or "Transcription failed"}
