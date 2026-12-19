@@ -41,6 +41,8 @@ class AmbiguityFlag(BaseModel):
     likely_gesture: bool = Field(default=False, description="True if the phrase points at something visual ('itna', 'aise', 'yeh wala') that the audio can't capture")
     question: str = Field(description="A plain question to ask the cook or dadi to resolve it")
     suggested_options: list[str] = Field(default_factory=list, description="2-4 sensible concrete choices, e.g. ['1 cup', '1.5 cups', '2 cups']")
+    suggested_default: Optional[str] = Field(default=None, description="Your best estimate of the likeliest amount. MUST be exactly one of suggested_options. It is only an estimate, never presented as her words.")
+    suggestion_basis: Optional[str] = Field(default=None, description="One short line on why, using amounts she did state, e.g. 'usual for 1 kg of carrots'")
     resolved_answer: Optional[str] = Field(default=None, description="Filled in after the user answers")
 
 

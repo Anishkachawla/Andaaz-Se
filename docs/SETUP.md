@@ -22,7 +22,24 @@ Goal: get from zero to "audio file in, recipe out" on your laptop. Each step say
 
 ---
 
-## 1. Install Ollama and pull a model
+## 0. Install the basics
+Python 3.10+ (`python --version`), Git, VS Code.
+
+## 1. Fresh GitHub repo (do this first)
+The hackathon checks commit history against the event dates, so the repo must start now.
+```bash
+cd andaaz-se
+git init
+git add .
+git commit -m "Initial scaffold"
+# create an EMPTY public repo named andaaz-se on github.com, then:
+git remote add origin https://github.com/<you>/andaaz-se.git
+git branch -M main
+git push -u origin main
+```
+Commit often with real messages.
+
+## 2. Install Ollama and pull a model
 1. Download from <https://ollama.com> and install. It runs in the background.
 2. Pull a model (about 5 GB, one time):
    ```bash
@@ -33,7 +50,7 @@ Goal: get from zero to "audio file in, recipe out" on your laptop. Each step say
 
 16 GB RAM is enough for an 8B model, but close other heavy apps. With no GPU it runs on the CPU, so expect a few minutes per recipe. That's normal.
 
-## 2. Python environment
+## 3. Python environment
 ```bash
 cd backend
 python -m venv .venv
@@ -43,7 +60,7 @@ cp .env.example .env               # Windows: copy .env.example .env
 ```
 `.env` already defaults to `BACKEND=local`. Nothing to edit unless you change models.
 
-## 3. Smoke tests, in order
+## 4. Smoke tests, in order
 ```bash
 pytest -q                                      # offline tests, no models. Should say 9 passed.
 python scripts/01_check_setup.py               # Whisper installed, Ollama running, model replies
@@ -53,7 +70,7 @@ python scripts/03_recipe_from_transcript.py out/transcript.json
 ```
 Record `my_clip.mp3` on your phone: 30-90 seconds of someone narrating a recipe in Hindi/Hinglish, using phrases like "thoda sa", "andaaz se", "itna sa", and cues like "jab rang gehra ho jaye". Keep it short at first, since CPU time scales with length.
 
-## 4. Run the whole app
+## 5. Run the whole app
 You need Node 18+ (`node --version`) for the frontend.
 
 **Everyday development (two terminals)**
@@ -103,3 +120,5 @@ Microphone recording only works on `localhost` or https, which is fine for this 
 | Page says it can't reach the server | the backend isn't running on port 8000 |
 | Out of memory | close browsers/IDEs, or use `OLLAMA_MODEL=llama3.2:3b` (lower quality) |
 
+## Optional appendix: AWS version
+Set `BACKEND=aws` in `.env` plus `S3_BUCKET`, `AWS_REGION` (and `aws configure`) to use S3 + Amazon Transcribe + Bedrock instead. Not needed for the hackathon, and it can cost money if misused, so skip it unless you want it.

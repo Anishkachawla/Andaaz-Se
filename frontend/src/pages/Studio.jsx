@@ -187,8 +187,17 @@ export default function Studio({ jobId, sample }) {
     stopRef.current = setTimeout(() => a.pause(), 7000);
   }
 
-  async function submitAnswers() {
-    const clean = Object.fromEntries(Object.entries(answers).filter(([, v]) => v.trim()));
+  function acceptEstimates() {
+    const merged = { ...answers };
+    for (const f of job.recipe.ambiguities || []) {
+      if (!f.resolved_answer && f.suggested_default && !(merged[f.id] || "").trim()) merged[f.id] = `${f.suggested_default} (estimate)`;
+    }
+    setAnswers(merged);
+    submitAnswers(merged);
+  }
+
+  async function submitAnswers(source = answers) {
+    const clean = Object.fromEntries(Object.entries(source).filter(([, v]) => v.trim()));
     if (!Object.keys(clean).length) return;
     setUpdating(true);
     if (sample) {
@@ -276,6 +285,7 @@ export default function Studio({ jobId, sample }) {
               setAnswer={setAnswer}
               onReplay={replay}
               onSubmit={submitAnswers}
+              onAcceptEstimates={acceptEstimates}
               updating={updating}
               canReplay={job.has_audio}
             />

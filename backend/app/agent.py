@@ -26,8 +26,11 @@ RULES
    - set `quantity_is_vague` on the ingredient and keep her words in `heard_phrase`;
    - add an AmbiguityFlag with the timestamp, a plain `question` to ask dadi/the cook, and 2-4 concrete
      `suggested_options` that are reasonable for the dish;
-   - set `likely_gesture` true when she points at something visual ("itna", "aise", "yeh", "dekho").
-   Do not silently guess. Flag it.
+   - set `likely_gesture` true when she points at something visual ("itna", "aise", "yeh", "dekho");
+   - also give `suggested_default`: your best estimate of the likeliest amount, chosen from your
+     `suggested_options`, scaled to the quantities she DID state (for example, typical ghee for 1 kg of
+     carrots), plus a one-line `suggestion_basis`. It is an estimate for the cook to accept or change.
+   Never put an estimate in `quantity`, and never present it as something she said. Flag it.
 4. Write instructions in simple English, keep Hindi food words (e.g. kaddukas, kadhai, ghee) and add a
    short English gloss the first time. Order steps exactly as she cooks.
 5. Put tips that are not a step (e.g. "adjust sweetness to taste") in `cook_notes`.
